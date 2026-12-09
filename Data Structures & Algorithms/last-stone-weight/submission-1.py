@@ -1,0 +1,27 @@
+class Solution:
+    def lastStoneWeight(self, stones: List[int]) -> int:
+
+        # need heap because want two heaviest
+        # python only has min heap
+
+        heap = [-s for s in stones]
+        heapq.heapify(heap)
+
+        while len(heap) > 1:
+            first = heapq.heappop(heap)
+            second = heapq.heappop(heap)
+
+            # reversed bc negative
+            if first < second:
+                heapq.heappush(heap, first - second)
+
+        heap.append(0)
+        return abs(heap[0])
+
+
+
+
+
+
+
+        
